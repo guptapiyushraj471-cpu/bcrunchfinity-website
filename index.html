@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>B Crunchfinity | Snack Like You Mean It</title>
+<meta name="description" content="B Crunchfinity — premium popcorn and traditional Indian snacks. Bold flavor, zero compromise.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="B Crunchfinity | Snack Like You Mean It">
+<meta property="og:description" content="Premium popcorn and traditional Indian snacks, crafted for crunch.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   VARIABLES — B Crunchfinity Design Tokens
+   ============================================ */
+:root{
+  --crimson:#D62E2E;
+  --crimson-deep:#A8231F;
+  --toast:#F4A23A;
+  --golden:#F0C04A;
+  --cream:#FBF4E8;
+  --cream-dark:#F1E3CC;
+  --ink:#241712;
+  --ink-soft:#5A4A40;
+  --green-cta:#2E8B57;
+  --white:#FFFFFF;
+
+  --font-display:'Archivo Black', sans-serif;
+  --font-serif:'Fraunces', serif;
+  --font-body:'Inter', sans-serif;
+
+  --radius-lg:28px;
+  --radius-md:18px;
+  --radius-sm:10px;
+
+  --shadow-soft: 0 20px 50px -20px rgba(36,23,18,0.25);
+  --shadow-pop: 0 12px 24px -8px rgba(214,46,46,0.35);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--cream);
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:inherit;border:none;cursor:pointer;background:none;}
+.container{
+  width:100%;
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 24px;
+}
+.eyebrow{
+  font-family:var(--font-body);
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--crimson);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px;height:2px;
+  background:var(--crimson);
+  display:inline-block;
+}
+h1,h2,h3{font-family:var(--font-display);line-height:1.05;letter-spacing:-.01em;}
+.section-title{
+  font-size:clamp(32px,4.4vw,52px);
+  margin-top:10px;
+  max-width:640px;
+}
+.section-sub{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-weight:500;
+  color:var(--ink-soft);
+  font-size:18px;
+  margin-top:14px;
+  max-width:540px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:16px 30px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:15px;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.btn-primary{
+  background:var(--crimson);
+  color:var(--white);
+  box-shadow:var(--shadow-pop);
+}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);}
+.btn-dark{
+  background:var(--ink);
+  color:var(--cream);
+}
+.btn-dark:hover{transform:translateY(-3px);}
+.btn-outline{
+  border:2px solid var(--ink);
+  color:var(--ink);
+}
+.btn-outline:hover{background:var(--ink);color:var(--cream);}
+
+/* ============================================
+   ANNOUNCEMENT BAR
+   ============================================ */
+.announce{
+  background:var(--ink);
+  color:var(--cream);
+  text-align:center;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.04em;
+  padding:9px 16px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.announce-track{
+  display:inline-flex;
+  gap:60px;
+  animation:scrollText 22s linear infinite;
+}
+@keyframes scrollText{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+
+/* ============================================
+   HEADER / NAV
+   ============================================ */
+header{
+  position:sticky;
+  top:0;
+  z-index:200;
+  background:rgba(251,244,232,0.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(36,23,18,0.08);
+}
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 24px;
+}
+.logo{
+  font-family:var(--font-display);
+  font-size:24px;
+  letter-spacing:-.02em;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.logo span{color:var(--crimson);}
+.nav-links{
+  display:flex;
+  gap:34px;
+  font-weight:600;
+  font-size:15px;
+}
+.nav-links a{
+  position:relative;
+  padding:4px 0;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute;left:0;bottom:0;
+  width:0;height:2px;
+  background:var(--crimson);
+  transition:width .3s ease;
+}
+.nav-links a:hover::after{width:100%;}
+.nav-icons{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.icon-btn{
+  position:relative;
+  width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  background:var(--white);
+  box-shadow:0 6px 14px -8px rgba(36,23,18,.3);
+  transition:transform .25s ease;
+}
+.icon-btn:hover{transform:translateY(-2px);}
+.badge{
+  position:absolute;
+  top:-4px;right:-4px;
+  background:var(--crimson);
+  color:#fff;
+  font-size:10px;
+  font-weight:700;
+  width:18px;height:18px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.burger{display:none;width:40px;height:40px;align-items:center;justify-content:center;}
+.burger span,.burger span::before,.burger span::after{
+  content:"";
+  display:block;
+  width:22px;height:2px;
+  background:var(--ink);
+  position:relative;
+  transition:.3s;
+}
+.burger span::before{position:absolute;top:-7px;width:22px;height:2px;background:var(--ink);}
+.burger span::after{position:absolute;top:7px;width:22px;height:2px;background:var(--ink);}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero{
+  position:relative;
+  padding:90px 24px 60px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(240,192,74,0.35), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(214,46,46,0.12), transparent 50%);
+}
+.hero-grid{
+  max-width:1240px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  align-items:center;
+  gap:40px;
+}
+.hero-title{
+  font-size:clamp(46px,6.4vw,84px);
+  margin-top:18px;
+}
+.hero-title em{
+  font-family:var(--font-serif);
+  font-style:italic;
+  color:var(--crimson);
+  font-weight:700;
+}
+.hero-text{
+  font-size:18px;
+  color:var(--ink-soft);
+  max-width:480px;
+  margin:22px 0 32px;
+  line-height:1.6;
+}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+.hero-stats{
+  display:flex;
+  gap:36px;
+  margin-top:48px;
+}
+.stat-num{
+  font-family:var(--font-display);
+  font-size:30px;
+  color:var(--crimson);
+}
+.stat-label{font-size:13px;color:var(--ink-soft);font-weight:600;}
+
+.hero-visual{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.pack-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  max-width:460px;
+  border-radius:50%;
+  background:conic-gradient(from 200deg, var(--toast), var(--crimson) 40%, var(--golden) 75%, var(--toast));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-soft);
+  animation:rotateBG 16s linear infinite;
+}
+@keyframes rotateBG{to{transform:rotate(360deg);}}
+.pack-card{
+  position:absolute;
+  width:62%;
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  padding:26px 22px;
+  text-align:center;
+  box-shadow:var(--shadow-soft);
+  animation:floatY 5s ease-in-out infinite;
+}
+@keyframes floatY{
+  0%,100%{transform:translateY(0px);}
+  50%{transform:translateY(-14px);}
+}
+.pack-emoji{font-size:64px;margin-bottom:10px;}
+.pack-card h3{font-size:20px;}
+.pack-card p{font-size:13px;color:var(--ink-soft);margin-top:4px;}
+.pack-price{
+  margin-top:14px;
+  font-weight:700;
+  color:var(--crimson);
+  font-size:18px;
+}
+.float-chip{
+  position:absolute;
+  background:var(--white);
+  border-radius:999px;
+  padding:10px 16px;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:var(--shadow-soft);
+  display:flex;align-items:center;gap:6px;
+}
+.chip-1{top:8%;left:-4%;animation:floatY 6s ease-in-out infinite;color:var(--green-cta);}
+.chip-2{bottom:10%;right:-6%;animation:floatY 7s ease-in-out infinite reverse;color:var(--crimson);}
+
+/* ============================================
+   MARQUEE / TRUST STRIP
+   ============================================ */
+.trust-strip{
+  background:var(--ink);
+  color:var(--cream-dark);
+  padding:16px 0;
+  overflow:hidden;
+}
+.trust-track{
+  display:flex;
+  gap:64px;
+  white-space:nowrap;
+  animation:scrollText 28s linear infinite;
+  font-family:var(--font-display);
+  font-size:15px;
+  letter-spacing:.04em;
+  opacity:.85;
+}
+
+/* ============================================
+   CATEGORIES
+   ============================================ */
+.section{padding:100px 0;}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-bottom:54px;
+}
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+.cat-card{
+  background:var(--white);
+  border-radius:var(--radius-md);
+  padding:30px 24px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 10px 26px -16px rgba(36,23,18,.25);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.cat-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-soft);}
+.cat-icon{
+  width:64px;height:64px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;
+  margin-bottom:18px;
+}
+.cat-card h3{font-size:19px;font-family:var(--font-serif);font-weight:700;}
+.cat-card p{font-size:13px;color:var(--ink-soft);margin-top:6px;}
+.cat-count{
+  margin-top:16px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--crimson);
+}
+
+/* ============================================
+   PRODUCT GRID
+   ============================================ */
+.tabs{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.tab-btn{
+  padding:10px 20px;
+  border-radius:999px;
+  border:2px solid rgba(36,23,18,.12);
+  font-weight:600;
+  font-size:14px;
+  transition:.25s;
+}
+.tab-btn.active, .tab-btn:hover{
+  background:var(--ink);
+  color:var(--cream);
+  border-color:var(--ink);
+}
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  margin-top:40px;
+}
+.product-card{
+  background:var(--white);
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  box-shadow:0 10px 26px -16px rgba(36,23,18,.25);
+  transition:transform .3s ease, box-shadow .3s ease;
+  display:flex;
+  flex-direction:column;
+}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft);}
+.product-media{
+  aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+  font-size:70px;
+  position:relative;
+  overflow:hidden;
+}
+.product-media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .4s ease;
+}
+.product-card:hover .product-media img{transform:scale(1.06);}
+.product-tag{
+  position:absolute;
+  top:14px;left:14px;
+  background:var(--crimson);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  padding:5px 11px;
+  border-radius:999px;
+}
+.wish-btn{
+  position:absolute;
+  top:12px;right:12px;
+  width:34px;height:34px;
+  border-radius:50%;
+  background:rgba(255,255,255,.9);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;
+  transition:.2s;
+}
+.wish-btn:hover{transform:scale(1.12);}
+.wish-btn.active{color:var(--crimson);}
+.product-info{padding:18px 18px 22px;flex:1;display:flex;flex-direction:column;}
+.product-info h4{font-family:var(--font-serif);font-weight:700;font-size:16px;}
+.product-info .cat-label{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+.stars{color:var(--toast);font-size:13px;margin-top:8px;}
+.price-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+}
+.price-now{font-weight:800;font-size:17px;color:var(--crimson);}
+.price-old{font-size:13px;color:var(--ink-soft);text-decoration:line-through;}
+.add-cart{
+  margin-top:14px;
+  width:100%;
+  padding:11px;
+  border-radius:999px;
+  background:var(--ink);
+  color:var(--cream);
+  font-weight:700;
+  font-size:13px;
+  transition:.25s;
+}
+.add-cart:hover{background:var(--crimson);}
+
+/* ============================================
+   WHY CHOOSE US
+   ============================================ */
+.why-section{
+  background:var(--ink);
+  color:var(--cream);
+  border-radius:40px;
+  margin:0 24px;
+  padding:90px 50px;
+}
+.why-section .eyebrow{color:var(--golden);}
+.why-section .eyebrow::before{background:var(--golden);}
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+  margin-top:50px;
+}
+.why-card h3{
+  font-family:var(--font-serif);
+  font-size:20px;
+  margin-bottom:10px;
+}
+.why-card .num{
+  font-family:var(--font-display);
+  font-size:14px;
+  color:var(--toast);
+  margin-bottom:14px;
+  display:block;
+}
+.why-card p{font-size:14px;color:rgba(251,244,232,.7);line-height:1.6;}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+.testi-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-top:44px;
+}
+.testi-card{
+  background:var(--white);
+  border-radius:var(--radius-md);
+  padding:30px;
+  box-shadow:0 10px 26px -16px rgba(36,23,18,.2);
+}
+.testi-stars{color:var(--toast);font-size:14px;margin-bottom:14px;}
+.testi-card p{font-family:var(--font-serif);font-style:italic;font-size:16px;line-height:1.6;}
+.testi-person{
+  display:flex;align-items:center;gap:12px;
+  margin-top:20px;
+}
+.testi-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--cream-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:var(--crimson);
+}
+.testi-name{font-weight:700;font-size:14px;}
+.testi-loc{font-size:12px;color:var(--ink-soft);}
+
+/* ============================================
+   NEWSLETTER
+   ============================================ */
+.newsletter{
+  background:linear-gradient(120deg,var(--crimson),var(--crimson-deep));
+  border-radius:40px;
+  margin:0 24px;
+  padding:70px 50px;
+  color:#fff;
+  text-align:center;
+}
+.newsletter h2{font-size:clamp(28px,4vw,42px);}
+.newsletter p{margin:14px 0 30px;color:rgba(255,255,255,.85);}
+.news-form{
+  display:flex;
+  max-width:460px;
+  margin:0 auto;
+  background:#fff;
+  border-radius:999px;
+  padding:6px;
+  gap:6px;
+}
+.news-form input{
+  flex:1;
+  border:none;
+  outline:none;
+  padding:12px 18px;
+  border-radius:999px;
+  font-family:inherit;
+  font-size:14px;
+}
+.news-form button{
+  background:var(--ink);
+  color:#fff;
+  padding:12px 24px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:14px;
+  transition:.25s;
+}
+.news-form button:hover{background:var(--crimson-deep);}
+.news-msg{margin-top:14px;font-size:13px;font-weight:600;min-height:18px;}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer{
+  padding:90px 0 30px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:50px;
+  border-bottom:1px solid rgba(36,23,18,.1);
+}
+.footer-logo{font-family:var(--font-display);font-size:22px;}
+.footer-logo span{color:var(--crimson);}
+.footer-grid p{font-size:14px;color:var(--ink-soft);margin-top:14px;line-height:1.6;max-width:280px;}
+.social-row{display:flex;gap:10px;margin-top:20px;}
+.social-row a{
+  width:38px;height:38px;
+  border-radius:50%;
+  background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 14px -8px rgba(36,23,18,.3);
+  font-size:14px;
+  transition:.25s;
+}
+.social-row a:hover{background:var(--crimson);color:#fff;}
+.footer-col h4{font-family:var(--font-serif);font-size:15px;margin-bottom:18px;}
+.footer-col li{margin-bottom:10px;}
+.footer-col a{font-size:14px;color:var(--ink-soft);transition:.2s;}
+.footer-col a:hover{color:var(--crimson);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;
+  padding-top:24px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+
+/* ============================================
+   FLOATING WHATSAPP + BACK TO TOP
+   ============================================ */
+.float-actions{
+  position:fixed;
+  bottom:26px;right:26px;
+  z-index:300;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.fab{
+  width:54px;height:54px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  box-shadow:var(--shadow-soft);
+  transition:.25s;
+}
+.fab-whatsapp{background:#25D366;color:#fff;}
+.fab-top{
+  background:var(--ink);color:#fff;
+  opacity:0;pointer-events:none;
+  transform:translateY(10px);
+}
+.fab-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.fab:hover{transform:scale(1.08);}
+
+/* ============================================
+   MOBILE / RESPONSIVE
+   ============================================ */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{order:-1;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .product-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .testi-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:720px){
+  .nav-links{display:none;}
+  .burger{display:flex;}
+  .why-section,.newsletter{margin:0 16px;padding:60px 26px;border-radius:28px;}
+  .cat-grid{grid-template-columns:1fr;}
+  .product-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero{padding:60px 16px 40px;}
+}
+
+/* Mobile nav drawer */
+.mobile-drawer{
+  position:fixed;
+  top:0;right:-100%;
+  width:78%;max-width:320px;
+  height:100vh;
+  background:var(--cream);
+  z-index:400;
+  padding:30px 26px;
+  box-shadow:-10px 0 40px rgba(0,0,0,.2);
+  transition:right .35s ease;
+}
+.mobile-drawer.open{right:0;}
+.mobile-drawer a{
+  display:block;
+  padding:14px 0;
+  font-weight:700;
+  font-size:17px;
+  border-bottom:1px solid rgba(36,23,18,.08);
+}
+.drawer-close{
+  font-size:22px;
+  margin-bottom:20px;
+  display:inline-block;
+}
+.drawer-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.4);
+  z-index:399;
+  opacity:0;pointer-events:none;
+  transition:.3s;
+}
+.drawer-overlay.show{opacity:1;pointer-events:auto;}
+
+@media(prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce">
+  <div class="announce-track">
+    <span>🔥 FREE SHIPPING ON ORDERS ABOVE ₹499</span>
+    <span>🌽 NEW: PUPZILLA PIZZA STYLE POPCORN NOW LIVE</span>
+    <span>🇮🇳 100% FSSAI CERTIFIED · MADE IN INDIA</span>
+    <span>🔥 FREE SHIPPING ON ORDERS ABOVE ₹499</span>
+    <span>🌽 NEW: PUPZILLA PIZZA STYLE POPCORN NOW LIVE</span>
+    <span>🇮🇳 100% FSSAI CERTIFIED · MADE IN INDIA</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="navbar">
+    <a href="#" class="logo">B<span>Crunch</span>finity</a>
+    <nav class="nav-links">
+      <a href="#categories">Shop</a>
+      <a href="#bestsellers">Bestsellers</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#newsletter">Contact</a>
+    </nav>
+    <div class="nav-icons">
+      <button class="icon-btn" id="searchBtn" aria-label="Search">🔍</button>
+      <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">♡<span class="badge" id="wishCount">0</span></button>
+      <button class="icon-btn" id="cartBtn" aria-label="Cart">🛍<span class="badge" id="cartCount">0</span></button>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <span class="drawer-close" id="drawerClose">✕</span>
+  <a href="#categories">Shop</a>
+  <a href="#bestsellers">Bestsellers</a>
+  <a href="#why">Why Us</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#newsletter">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Premium Snacking Co.</span>
+      <h1 class="hero-title">Snack like<br>you <em>mean it.</em></h1>
+      <p class="hero-text">Small-batch popcorn and traditional Indian snacks, roasted, seasoned and sealed for maximum crunch. No shortcuts, no fillers — just bold flavor in every handful.</p>
+      <div class="hero-actions">
+        <a href="#bestsellers" class="btn btn-primary">Shop Bestsellers →</a>
+        <a href="#categories" class="btn btn-outline">Explore Range</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">40+</div><div class="stat-label">Flavors</div></div>
+        <div><div class="stat-num">2.4M</div><div class="stat-label">Packs Sold</div></div>
+        <div><div class="stat-num">4.8★</div><div class="stat-label">Avg. Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pack-stage">
+        <div class="pack-card">
+          <div class="pack-emoji">🍿</div>
+          <h3>Pupzilla Cheesy Peri Peri</h3>
+          <p>72g · Resealable Pack</p>
+          <div class="pack-price">₹89 <span style="color:#9a8c80;text-decoration:line-through;font-weight:500;font-size:13px;">₹110</span></div>
+        </div>
+      </div>
+      <div class="float-chip chip-1">🌱 No Preservatives</div>
+      <div class="float-chip chip-2">🏆 FSSAI Certified</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-track">
+    <span>★ AS SEEN ON ZOMATO GOLD</span><span>★ 100% VEG</span><span>★ NO ARTIFICIAL COLORS</span>
+    <span>★ PAN-INDIA DELIVERY</span><span>★ FSSAI LIC. NO. 12345XXXXXX</span><span>★ 50,000+ 5-STAR REVIEWS</span>
+    <span>★ AS SEEN ON ZOMATO GOLD</span><span>★ 100% VEG</span><span>★ NO ARTIFICIAL COLORS</span>
+    <span>★ PAN-INDIA DELIVERY</span><span>★ FSSAI LIC. NO. 12345XXXXXX</span><span>★ 50,000+ 5-STAR REVIEWS</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Browse the range</span>
+        <h2 class="section-title">Pick your crunch</h2>
+      </div>
+      <p class="section-sub">From buttery popcorn to roasted desi classics — every category, sealed fresh.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#FCEBC7;">🍿</div>
+        <h3>Popcorn</h3>
+        <p>Gourmet flavored popcorn, air-popped and seasoned by hand.</p>
+        <div class="cat-count">6 Flavors →</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#FBDCD3;">🥜</div>
+        <h3>Roasted Peanuts</h3>
+        <p>Tasty masala peanuts, slow roasted for that perfect bite.</p>
+        <div class="cat-count">4 Flavors →</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#E4F0D8;">🫛</div>
+        <h3>Masala Matar</h3>
+        <p>Tangy, spiced green peas — a desi snacking classic.</p>
+        <div class="cat-count">3 Flavors →</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#F6E4C2;">🫘</div>
+        <h3>Chana Dal</h3>
+        <p>Crunchy roasted chana dal with signature spice blends.</p>
+        <div class="cat-count">3 Flavors →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLERS / PRODUCT GRID -->
+<section class="section" id="bestsellers" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Crowd favorites</span>
+        <h2 class="section-title">Our bestsellers</h2>
+      </div>
+      <div class="tabs" id="filterTabs">
+        <button class="tab-btn active" data-filter="all">All</button>
+        <button class="tab-btn" data-filter="popcorn">Popcorn</button>
+        <button class="tab-btn" data-filter="traditional">Traditional</button>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section" id="why">
+  <div class="why-section container">
+    <span class="eyebrow">The B Crunchfinity standard</span>
+    <h2 class="section-title" style="color:#FBF4E8;">Why people keep<br>coming back for more</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="num">01</span>
+        <h3>Small-Batch Roasting</h3>
+        <p>Every batch is roasted in limited quantities to lock in peak flavor and crunch — never mass-produced, never stale.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">02</span>
+        <h3>FSSAI Certified</h3>
+        <p>Manufactured in a licensed, food-safety audited facility with full traceability from raw material to pack.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">03</span>
+        <h3>Zero Artificial Color</h3>
+        <p>All seasoning blends are naturally derived — bold flavor without synthetic dyes or preservatives.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">04</span>
+        <h3>Sealed for Freshness</h3>
+        <p>Nitrogen-flushed resealable packs keep every pack crunchy from the factory to your hands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Real customers</span>
+        <h2 class="section-title">What snackers are saying</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"The Cheesy Peri Peri popcorn is genuinely addictive — best flavored popcorn I've had in India, hands down."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">A</div>
+          <div><div class="testi-name">Ankita Sharma</div><div class="testi-loc">Indore, MP</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Finally a masala peanut brand that doesn't go soggy in two days. The resealable pack actually works."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">R</div>
+          <div><div class="testi-name">Rohit Verma</div><div class="testi-loc">Bhopal, MP</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Ordered the combo pack for a house party — gone in twenty minutes. Already reordering for next week."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">P</div>
+          <div><div class="testi-name">Priya Nair</div><div class="testi-loc">Pune, MH</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section" id="newsletter" style="padding-top:0;">
+  <div class="newsletter container">
+    <h2>Get 10% off your first order</h2>
+    <p>Join the crunch list for new flavor drops, restock alerts and snack-only deals.</p>
+    <form class="news-form" id="newsForm">
+      <input type="email" id="newsEmail" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="news-msg" id="newsMsg"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">B<span>Crunch</span>finity</div>
+        <p>Premium popcorn and traditional Indian snacks, crafted in small batches for maximum crunch and zero compromise.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+          <a href="#" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#categories">Popcorn</a></li>
+          <li><a href="#categories">Roasted Peanuts</a></li>
+          <li><a href="#categories">Masala Matar</a></li>
+          <li><a href="#categories">Combo Packs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Become a Distributor</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 B Crunchfinity. All rights reserved.</span>
+      <span>Made with crunch in India 🇮🇳</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING ACTIONS -->
+<div class="float-actions">
+  <a href="https://wa.me/910000000000" target="_blank" class="fab fab-whatsapp" aria-label="WhatsApp">💬</a>
+  <button class="fab fab-top" id="topBtn" aria-label="Back to top">↑</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------------------------------
+     PRODUCT DATA
+  --------------------------------------- */
+  const products = [
+    { id:1, name:"Pupzilla Tomatina Twist", cat:"popcorn", catLabel:"Popcorn", img:"img/ad1-30june.png", bg:"#FCEBC7", price:10, old:15, rating:5, tag:"Bestseller" },
+    { id:2, name:"Pupzilla Pizza Style", cat:"popcorn", catLabel:"Popcorn", img:"img/ad2-30june.png", bg:"#FBDCD3", price:10, old:15, rating:5, tag:"New" },
+    { id:3, name:"Pupzilla Creamy Onion", cat:"popcorn", catLabel:"Popcorn", img:"img/ad3-30th June.png", bg:"#F1E3CC", price:10, old:15, rating:4, tag:"" },
+    { id:4, name:"Pupzilla Cheesy Peri Peri", cat:"popcorn", catLabel:"Popcorn", img:"img/ad4-30th June.png", bg:"#FCEBC7", price:10, old:15, rating:5, tag:"Bestseller" },
+    { id:5, name:"Pupzilla Butter Salted", cat:"popcorn", catLabel:"Popcorn", img:"img/ad5-30th June.png", bg:"#F6E4C2", price:10, old:15, rating:4, tag:"" },
+    { id:6, name:"Pupzilla Sweet N Sour", cat:"popcorn", catLabel:"Popcorn", img:"img/ad6-30th June.png", bg:"#FBDCD3", price:10, old:15, rating:4, tag:"" },
+    { id:7, name:"Tasty Peanut Masala", cat:"traditional", catLabel:"Traditional Snacks", img:"img/tastypeanut.jpeg", bg:"#FBDCD3", price:69, old:85, rating:5, tag:"Bestseller" },
+    { id:8, name:"Masala Matar Crunch", cat:"traditional", catLabel:"Traditional Snacks", img:"img/hindchana.jpeg", bg:"#E4F0D8", price:59, old:75, rating:4, tag:"" },
+    { id:9, name:"Chana Dal Roasted", cat:"traditional", catLabel:"Traditional Snacks", img:"img/snakechanadal.jpeg", bg:"#F6E4C2", price:65, old:80, rating:4, tag:"" }
+  ];
+
+  const grid = document.getElementById('productGrid');
+  const wishSet = new Set();
+  let cartCount = 0;
+
+  function stars(n){
+    return "★".repeat(n) + "☆".repeat(5-n);
+  }
+
+  function renderProducts(filter){
+    grid.innerHTML = "";
+    const list = filter === "all" ? products : products.filter(p => p.cat === filter);
+    list.forEach(p => {
+      const card = document.createElement('div');
+      card.className = "product-card";
+      card.innerHTML = `
+        <div class="product-media" style="background:${p.bg};">
+          ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
+          <button class="wish-btn" data-id="${p.id}" aria-label="Add to wishlist">♡</button>
+          ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="media-emoji-fallback" style="display:none;">🍿</span>` : `<span>${p.emoji}</span>`}
+        </div>
+        <div class="product-info">
+          <h4>${p.name}</h4>
+          <div class="cat-label">${p.catLabel}</div>
+          <div class="stars">${stars(p.rating)}</div>
+          <div class="price-row">
+            <span class="price-now">₹${p.price}</span>
+            <span class="price-old">₹${p.old}</span>
+          </div>
+          <button class="add-cart" data-id="${p.id}">Add to Cart</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  renderProducts("all");
+
+  /* ---------------------------------------
+     FILTER TABS
+  --------------------------------------- */
+  document.getElementById('filterTabs').addEventListener('click', function(e){
+    const btn = e.target.closest('.tab-btn');
+    if(!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(btn.dataset.filter);
+  });
+
+  /* ---------------------------------------
+     CART / WISHLIST (event delegation)
+  --------------------------------------- */
+  const cartCountEl = document.getElementById('cartCount');
+  const wishCountEl = document.getElementById('wishCount');
+
+  grid.addEventListener('click', function(e){
+    const cartBtn = e.target.closest('.add-cart');
+    if(cartBtn){
+      cartCount++;
+      cartCountEl.textContent = cartCount;
+      cartBtn.textContent = "Added ✓";
+      cartBtn.style.background = "#2E8B57";
+      setTimeout(() => {
+        cartBtn.textContent = "Add to Cart";
+        cartBtn.style.background = "";
+      }, 1200);
+      return;
+    }
+    const wishBtn = e.target.closest('.wish-btn');
+    if(wishBtn){
+      const id = wishBtn.dataset.id;
+      if(wishSet.has(id)){
+        wishSet.delete(id);
+        wishBtn.classList.remove('active');
+        wishBtn.textContent = "♡";
+      } else {
+        wishSet.add(id);
+        wishBtn.classList.add('active');
+        wishBtn.textContent = "♥";
+      }
+      wishCountEl.textContent = wishSet.size;
+    }
+  });
+
+  /* ---------------------------------------
+     MOBILE DRAWER
+  --------------------------------------- */
+  const drawer = document.getElementById('mobileDrawer');
+  const overlay = document.getElementById('drawerOverlay');
+  function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('show'); }
+  function closeDrawer(){ drawer.classList.remove('open'); overlay.classList.remove('show'); }
+  document.getElementById('burgerBtn').addEventListener('click', openDrawer);
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+  /* ---------------------------------------
+     BACK TO TOP
+  --------------------------------------- */
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ topBtn.classList.add('show'); }
+    else { topBtn.classList.remove('show'); }
+  });
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  /* ---------------------------------------
+     NEWSLETTER FORM
+  --------------------------------------- */
+  document.getElementById('newsForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('newsEmail').value.trim();
+    const msg = document.getElementById('newsMsg');
+    if(email){
+      msg.textContent = "🎉 You're in! Check your inbox for your 10% off code.";
+      msg.style.color = "#FBF4E8";
+      e.target.reset();
+    }
+  });
+
+  /* ---------------------------------------
+     SEARCH / SCROLL ICON SHORTCUTS
+  --------------------------------------- */
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    document.getElementById('categories').scrollIntoView({ behavior:'smooth' });
+  });
+  document.getElementById('cartBtn').addEventListener('click', function(){
+    alert('Cart: ' + cartCount + ' item(s). Full cart page coming in cart.html.');
+  });
+  document.getElementById('wishlistBtn').addEventListener('click', function(){
+    alert('Wishlist: ' + wishSet.size + ' item(s). Full wishlist page coming in wishlist.html.');
+  });
+
+  /* ---------------------------------------
+     SCROLL REVEAL
+  --------------------------------------- */
+  const revealEls = document.querySelectorAll('.cat-card, .product-card, .why-card, .testi-card');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = "translateY(0)";
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.15 });
+  revealEls.forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = "translateY(24px)";
+    el.style.transition = "opacity .6s ease, transform .6s ease";
+    io.observe(el);
+  });
+
+})();
+</script>
+</body>
+</html>
