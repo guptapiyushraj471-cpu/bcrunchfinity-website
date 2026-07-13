@@ -426,6 +426,7 @@ header{
   transition:transform .3s ease, box-shadow .3s ease;
   display:flex;
   flex-direction:column;
+  cursor:pointer;
 }
 .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft);}
 .product-media{
@@ -460,6 +461,7 @@ header{
   display:flex;align-items:center;justify-content:center;
   font-size:15px;
   transition:.2s;
+  z-index:2;
 }
 .wish-btn:hover{transform:scale(1.12);}
 .wish-btn.active{color:var(--crimson);}
@@ -485,6 +487,8 @@ header{
   font-weight:700;
   font-size:13px;
   transition:.25s;
+  position:relative;
+  z-index:2;
 }
 .add-cart:hover{background:var(--crimson);}
 
@@ -659,6 +663,178 @@ footer{
 }
 .fab-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
 .fab:hover{transform:scale(1.08);}
+
+/* ============================================
+   PRODUCT DETAIL MODAL
+   ============================================ */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(36,23,18,.55);
+  backdrop-filter:blur(4px);
+  z-index:500;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease;
+}
+.modal-overlay.open{
+  opacity:1;
+  pointer-events:auto;
+}
+.pd-modal{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  width:100%;
+  max-width:760px;
+  max-height:88vh;
+  overflow-y:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  box-shadow:var(--shadow-soft);
+  position:relative;
+  transform:translateY(24px) scale(.97);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.modal-overlay.open .pd-modal{
+  transform:translateY(0) scale(1);
+}
+.pd-close{
+  position:absolute;
+  top:16px;right:16px;
+  width:38px;height:38px;
+  border-radius:50%;
+  background:var(--white);
+  box-shadow:0 6px 14px -8px rgba(36,23,18,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  z-index:3;
+  transition:.2s;
+}
+.pd-close:hover{background:var(--crimson);color:#fff;transform:rotate(90deg);}
+.pd-media{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  min-height:280px;
+}
+.pd-media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  position:absolute;
+  inset:0;
+}
+.pd-media .pd-emoji-fallback{
+  font-size:90px;
+  position:relative;
+}
+.pd-tag{
+  position:absolute;
+  top:16px;left:16px;
+  background:var(--crimson);
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  padding:6px 13px;
+  border-radius:999px;
+  z-index:2;
+}
+.pd-body{
+  padding:32px 30px 30px;
+  display:flex;
+  flex-direction:column;
+}
+.pd-cat-label{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--crimson);
+}
+.pd-title{
+  font-family:var(--font-serif);
+  font-weight:700;
+  font-size:26px;
+  margin-top:8px;
+  line-height:1.15;
+}
+.pd-stars{color:var(--toast);font-size:14px;margin-top:10px;}
+.pd-price-row{
+  display:flex;align-items:baseline;gap:10px;
+  margin-top:16px;
+}
+.pd-price-now{font-family:var(--font-display);font-size:26px;color:var(--crimson);}
+.pd-price-old{font-size:15px;color:var(--ink-soft);text-decoration:line-through;}
+.pd-desc{
+  font-size:14px;
+  color:var(--ink-soft);
+  line-height:1.7;
+  margin-top:18px;
+}
+.pd-qty-row{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:24px;
+}
+.pd-qty-label{font-size:13px;font-weight:700;color:var(--ink-soft);}
+.pd-qty-control{
+  display:flex;
+  align-items:center;
+  border:2px solid rgba(36,23,18,.12);
+  border-radius:999px;
+  overflow:hidden;
+}
+.pd-qty-control button{
+  width:36px;height:36px;
+  font-size:18px;
+  font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  transition:.2s;
+}
+.pd-qty-control button:hover{background:var(--ink);color:var(--cream);}
+.pd-qty-control span{
+  width:34px;
+  text-align:center;
+  font-weight:700;
+  font-size:14px;
+}
+.pd-actions{
+  margin-top:auto;
+  padding-top:26px;
+  display:flex;
+  gap:12px;
+}
+.pd-add-cart{
+  flex:1;
+  padding:15px;
+  border-radius:999px;
+  background:var(--ink);
+  color:var(--cream);
+  font-weight:700;
+  font-size:14px;
+  transition:.25s;
+}
+.pd-add-cart:hover{background:var(--crimson);}
+.pd-wish{
+  width:52px;height:52px;
+  border-radius:50%;
+  border:2px solid rgba(36,23,18,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+  transition:.2s;
+  flex-shrink:0;
+}
+.pd-wish:hover{transform:scale(1.08);}
+.pd-wish.active{color:var(--crimson);border-color:var(--crimson);}
+
+@media(max-width:640px){
+  .pd-modal{grid-template-columns:1fr;max-height:92vh;}
+  .pd-media{min-height:220px;}
+}
 
 /* ============================================
    MOBILE / RESPONSIVE
@@ -1001,6 +1177,38 @@ footer{
   <button class="fab fab-top" id="topBtn" aria-label="Back to top">↑</button>
 </div>
 
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="pdOverlay">
+  <div class="pd-modal" id="pdModal">
+    <button class="pd-close" id="pdClose" aria-label="Close">✕</button>
+    <div class="pd-media" id="pdMedia">
+      <span class="pd-tag" id="pdTag"></span>
+    </div>
+    <div class="pd-body">
+      <div class="pd-cat-label" id="pdCatLabel"></div>
+      <h3 class="pd-title" id="pdTitle"></h3>
+      <div class="pd-stars" id="pdStars"></div>
+      <div class="pd-price-row">
+        <span class="pd-price-now" id="pdPriceNow"></span>
+        <span class="pd-price-old" id="pdPriceOld"></span>
+      </div>
+      <p class="pd-desc" id="pdDesc"></p>
+      <div class="pd-qty-row">
+        <span class="pd-qty-label">Quantity</span>
+        <div class="pd-qty-control">
+          <button type="button" id="pdQtyMinus" aria-label="Decrease quantity">−</button>
+          <span id="pdQtyValue">1</span>
+          <button type="button" id="pdQtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div class="pd-actions">
+        <button class="pd-add-cart" id="pdAddCart">Add to Cart</button>
+        <button class="pd-wish" id="pdWish" aria-label="Add to wishlist">♡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1009,15 +1217,15 @@ footer{
      PRODUCT DATA
   --------------------------------------- */
   const products = [
-    { id:1, name:"Pupzilla Tomatina Twist", cat:"popcorn", catLabel:"Popcorn", img:"img/ad1-30june.png", bg:"#FCEBC7", price:10, old:15, rating:5, tag:"Bestseller" },
-    { id:2, name:"Pupzilla Pizza Style", cat:"popcorn", catLabel:"Popcorn", img:"img/ad2-30june.png", bg:"#FBDCD3", price:10, old:15, rating:5, tag:"New" },
-    { id:3, name:"Pupzilla Creamy Onion", cat:"popcorn", catLabel:"Popcorn", img:"img/ad3-30th June.png", bg:"#F1E3CC", price:10, old:15, rating:4, tag:"" },
-    { id:4, name:"Pupzilla Cheesy Peri Peri", cat:"popcorn", catLabel:"Popcorn", img:"img/ad4-30th June.png", bg:"#FCEBC7", price:10, old:15, rating:5, tag:"Bestseller" },
-    { id:5, name:"Pupzilla Butter Salted", cat:"popcorn", catLabel:"Popcorn", img:"img/ad5-30th June.png", bg:"#F6E4C2", price:10, old:15, rating:4, tag:"" },
-    { id:6, name:"Pupzilla Sweet N Sour", cat:"popcorn", catLabel:"Popcorn", img:"img/ad6-30th June.png", bg:"#FBDCD3", price:10, old:15, rating:4, tag:"" },
-    { id:7, name:"Tasty Peanut Masala", cat:"traditional", catLabel:"Traditional Snacks", img:"img/tastypeanut.jpeg", bg:"#FBDCD3", price:69, old:85, rating:5, tag:"Bestseller" },
-    { id:8, name:"Masala Matar Crunch", cat:"traditional", catLabel:"Traditional Snacks", img:"img/hindchana.jpeg", bg:"#E4F0D8", price:59, old:75, rating:4, tag:"" },
-    { id:9, name:"Chana Dal Roasted", cat:"traditional", catLabel:"Traditional Snacks", img:"img/snakechanadal.jpeg", bg:"#F6E4C2", price:65, old:80, rating:4, tag:"" }
+    { id:1, name:"Pupzilla Tomatina Twist", cat:"popcorn", catLabel:"Popcorn", img:"img/ad1-30june.png", bg:"#FCEBC7", price:10, old:15, rating:5, tag:"Bestseller", desc:"A tangy tomato-forward seasoning blend dusted over air-popped popcorn — bright, punchy, and moreish with every handful." },
+    { id:2, name:"Pupzilla Pizza Style", cat:"popcorn", catLabel:"Popcorn", img:"img/ad2-30june.png", bg:"#FBDCD3", price:10, old:15, rating:5, tag:"New", desc:"Herby, cheesy, oregano-spiked popcorn that tastes like your favorite pizza slice in every crunchy bite." },
+    { id:3, name:"Pupzilla Creamy Onion", cat:"popcorn", catLabel:"Popcorn", img:"img/ad3-30th June.png", bg:"#F1E3CC", price:10, old:15, rating:4, tag:"", desc:"Smooth, savory sour-cream-and-onion flavor coating light, crispy popped kernels — a comfort-food classic." },
+    { id:4, name:"Pupzilla Cheesy Peri Peri", cat:"popcorn", catLabel:"Popcorn", img:"img/ad4-30th June.png", bg:"#FCEBC7", price:10, old:15, rating:5, tag:"Bestseller", desc:"Our most-loved flavor — sharp cheddar meets fiery peri-peri spice for a bold, addictive snacking experience." },
+    { id:5, name:"Pupzilla Butter Salted", cat:"popcorn", catLabel:"Popcorn", img:"img/ad5-30th June.png", bg:"#F6E4C2", price:10, old:15, rating:4, tag:"", desc:"The timeless classic — rich butter and just the right amount of salt on perfectly popped, crunchy corn." },
+    { id:6, name:"Pupzilla Sweet N Sour", cat:"popcorn", catLabel:"Popcorn", img:"img/ad6-30th June.png", bg:"#FBDCD3", price:10, old:15, rating:4, tag:"", desc:"A playful balance of sweet and tangy notes that keeps you reaching back for just one more handful." },
+    { id:7, name:"Tasty Peanut Masala", cat:"traditional", catLabel:"Traditional Snacks", img:"img/tastypeanut.jpeg", bg:"#FBDCD3", price:69, old:85, rating:5, tag:"Bestseller", desc:"Slow-roasted peanuts tossed in a bold masala spice mix — crunchy, spicy, and packed for lasting freshness." },
+    { id:8, name:"Masala Matar Crunch", cat:"traditional", catLabel:"Traditional Snacks", img:"img/hindchana.jpeg", bg:"#E4F0D8", price:59, old:75, rating:4, tag:"", desc:"Crispy fried green peas seasoned with a tangy, spiced masala blend — a beloved Indian tea-time snack." },
+    { id:9, name:"Chana Dal Roasted", cat:"traditional", catLabel:"Traditional Snacks", img:"img/snakechanadal.jpeg", bg:"#F6E4C2", price:65, old:80, rating:4, tag:"", desc:"Perfectly roasted chana dal with our signature spice blend for a light, crunchy, protein-packed snack." }
   ];
 
   const grid = document.getElementById('productGrid');
@@ -1034,6 +1242,7 @@ footer{
     list.forEach(p => {
       const card = document.createElement('div');
       card.className = "product-card";
+      card.dataset.id = p.id;
       card.innerHTML = `
         <div class="product-media" style="background:${p.bg};">
           ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
@@ -1074,33 +1283,142 @@ footer{
   const cartCountEl = document.getElementById('cartCount');
   const wishCountEl = document.getElementById('wishCount');
 
+  function bumpCart(btn){
+    cartCount++;
+    cartCountEl.textContent = cartCount;
+    if(btn){
+      const original = btn.textContent;
+      btn.textContent = "Added ✓";
+      btn.style.background = "#2E8B57";
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = "";
+      }, 1200);
+    }
+  }
+
+  function toggleWish(id, btn){
+    id = String(id);
+    if(wishSet.has(id)){
+      wishSet.delete(id);
+      if(btn){ btn.classList.remove('active'); btn.textContent = "♡"; }
+    } else {
+      wishSet.add(id);
+      if(btn){ btn.classList.add('active'); btn.textContent = "♥"; }
+    }
+    wishCountEl.textContent = wishSet.size;
+  }
+
   grid.addEventListener('click', function(e){
     const cartBtn = e.target.closest('.add-cart');
     if(cartBtn){
-      cartCount++;
-      cartCountEl.textContent = cartCount;
-      cartBtn.textContent = "Added ✓";
-      cartBtn.style.background = "#2E8B57";
-      setTimeout(() => {
-        cartBtn.textContent = "Add to Cart";
-        cartBtn.style.background = "";
-      }, 1200);
+      bumpCart(cartBtn);
       return;
     }
     const wishBtn = e.target.closest('.wish-btn');
     if(wishBtn){
-      const id = wishBtn.dataset.id;
-      if(wishSet.has(id)){
-        wishSet.delete(id);
-        wishBtn.classList.remove('active');
-        wishBtn.textContent = "♡";
-      } else {
-        wishSet.add(id);
-        wishBtn.classList.add('active');
-        wishBtn.textContent = "♥";
-      }
-      wishCountEl.textContent = wishSet.size;
+      toggleWish(wishBtn.dataset.id, wishBtn);
+      return;
     }
+    const card = e.target.closest('.product-card');
+    if(card){
+      openProductModal(card.dataset.id);
+    }
+  });
+
+  /* ---------------------------------------
+     PRODUCT DETAIL MODAL
+  --------------------------------------- */
+  const pdOverlay = document.getElementById('pdOverlay');
+  const pdMedia = document.getElementById('pdMedia');
+  const pdTag = document.getElementById('pdTag');
+  const pdCatLabel = document.getElementById('pdCatLabel');
+  const pdTitle = document.getElementById('pdTitle');
+  const pdStars = document.getElementById('pdStars');
+  const pdPriceNow = document.getElementById('pdPriceNow');
+  const pdPriceOld = document.getElementById('pdPriceOld');
+  const pdDesc = document.getElementById('pdDesc');
+  const pdQtyValue = document.getElementById('pdQtyValue');
+  const pdWish = document.getElementById('pdWish');
+  const pdAddCart = document.getElementById('pdAddCart');
+
+  let activeProduct = null;
+  let activeQty = 1;
+
+  function openProductModal(id){
+    const p = products.find(x => String(x.id) === String(id));
+    if(!p) return;
+    activeProduct = p;
+    activeQty = 1;
+    pdQtyValue.textContent = activeQty;
+
+    pdMedia.style.background = p.bg;
+    pdMedia.innerHTML = `
+      <span class="pd-tag" id="pdTag">${p.tag || ""}</span>
+      ${p.img ? `<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><span class="pd-emoji-fallback" style="display:none;">🍿</span>` : `<span class="pd-emoji-fallback">🍿</span>`}
+    `;
+    if(!p.tag){ const t = pdMedia.querySelector('.pd-tag'); if(t) t.style.display = 'none'; }
+
+    pdCatLabel.textContent = p.catLabel;
+    pdTitle.textContent = p.name;
+    pdStars.textContent = stars(p.rating);
+    pdPriceNow.textContent = "₹" + p.price;
+    pdPriceOld.textContent = "₹" + p.old;
+    pdDesc.textContent = p.desc || "";
+
+    pdWish.classList.toggle('active', wishSet.has(String(p.id)));
+    pdWish.textContent = wishSet.has(String(p.id)) ? "♥" : "♡";
+
+    pdOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProductModal(){
+    pdOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+    activeProduct = null;
+  }
+
+  document.getElementById('pdClose').addEventListener('click', closeProductModal);
+  pdOverlay.addEventListener('click', function(e){
+    if(e.target === pdOverlay) closeProductModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && pdOverlay.classList.contains('open')) closeProductModal();
+  });
+
+  document.getElementById('pdQtyMinus').addEventListener('click', function(){
+    if(activeQty > 1){ activeQty--; pdQtyValue.textContent = activeQty; }
+  });
+  document.getElementById('pdQtyPlus').addEventListener('click', function(){
+    activeQty++;
+    pdQtyValue.textContent = activeQty;
+  });
+
+  pdWish.addEventListener('click', function(){
+    if(!activeProduct) return;
+    toggleWish(activeProduct.id, null);
+    const isActive = wishSet.has(String(activeProduct.id));
+    pdWish.classList.toggle('active', isActive);
+    pdWish.textContent = isActive ? "♥" : "♡";
+    const gridWishBtn = grid.querySelector(`.wish-btn[data-id="${activeProduct.id}"]`);
+    if(gridWishBtn){
+      gridWishBtn.classList.toggle('active', isActive);
+      gridWishBtn.textContent = isActive ? "♥" : "♡";
+    }
+  });
+
+  pdAddCart.addEventListener('click', function(){
+    if(!activeProduct) return;
+    for(let i=0;i<activeQty;i++){ cartCount++; }
+    cartCountEl.textContent = cartCount;
+    const original = pdAddCart.textContent;
+    pdAddCart.textContent = "Added ✓";
+    pdAddCart.style.background = "#2E8B57";
+    setTimeout(() => {
+      pdAddCart.textContent = original;
+      pdAddCart.style.background = "";
+    }, 1200);
   });
 
   /* ---------------------------------------
